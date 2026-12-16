@@ -1,0 +1,1292 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kiarnie Collins Grimster | Executive Marketing &amp; Thought Leadership Portfolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['Playfair Display', 'Georgia', 'serif'],
+          },
+          colors: {
+            alabaster: '#FAFAFA',
+            charcoal: '#111827',
+            violetAccent: {
+              DEFAULT: '#7C3AED',
+              dark: '#6D28D9',
+              light: '#F3E8FF',
+              subtle: '#EDE9FE',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      color: #111827;
+      background-color: #FAFAFA;
+      -webkit-font-smoothing: antialiased;
+    }
+    .font-editorial {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+    /* Subtle architectural dot grid */
+    .editorial-grid {
+      background-image: radial-gradient(rgba(124, 58, 237, 0.09) 1px, transparent 1px);
+      background-size: 22px 22px;
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F3F4F6;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D1D5DB;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #7C3AED;
+    }
+    /* Dropzone highlight state */
+    .drop-active {
+      border-color: #7C3AED !important;
+      background-color: #F3E8FF !important;
+    }
+    /* Print stylesheet for clean executive dossier PDF export */
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #FFFFFF !important;
+        color: #111827 !important;
+      }
+      .print-break-avoid {
+        break-inside: avoid;
+      }
+      section {
+        padding-top: 1.5rem !important;
+        padding-bottom: 1.5rem !important;
+      }
+      article {
+        box-shadow: none !important;
+        border: 1px solid #E5E7EB !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-alabaster text-charcoal selection:bg-violetAccent selection:text-white">
+
+  <!-- Toast Notification Banner -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 hidden transform transition-all duration-300 translate-y-4 opacity-0 no-print">
+    <div class="flex items-center gap-3 bg-charcoal text-white px-5 py-3.5 rounded-xl shadow-2xl border border-white/10">
+      <span class="flex h-6 w-6 items-center justify-center rounded-full bg-violetAccent text-white text-xs font-bold">✓</span>
+      <p id="toast-message" class="text-sm font-medium">Updated</p>
+    </div>
+  </div>
+
+  <!-- Sticky Top Navigation & Action Bar -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-gray-200 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 gap-3">
+        <!-- Brand / Identity -->
+        <a href="#top" class="flex items-center gap-3 group shrink-0">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-charcoal text-white font-editorial font-bold text-base group-hover:bg-violetAccent transition-colors">
+            KC
+          </span>
+          <div class="flex flex-col">
+            <span class="font-semibold text-sm sm:text-base tracking-tight text-charcoal">Kiarnie Collins Grimster</span>
+            <span class="text-[11px] font-medium text-gray-500 hidden sm:inline">Executive Marketing &amp; Thought Leadership Portfolio</span>
+          </div>
+        </a>
+
+        <!-- Desktop Section Links -->
+        <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-gray-600">
+          <a href="#portfolio" class="hover:text-violetAccent transition-colors">Selected Work</a>
+          <a href="#experience" class="hover:text-violetAccent transition-colors">Experience</a>
+          <a href="#credentials" class="hover:text-violetAccent transition-colors">Education &amp; Credentials</a>
+        </nav>
+
+        <!-- Action Controls: Add Slide Images Toggle + Export PDF -->
+        <div class="flex items-center gap-2 sm:gap-2.5">
+          <button
+            id="toggle-upload-btn"
+            onclick="toggleSlideUploadMode()"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold border border-violetAccent/30 bg-violetAccent-light text-violetAccent-dark hover:bg-violetAccent hover:text-white transition-all cursor-pointer"
+            title="Upload or drag-and-drop PNG/JPG screenshots exported from your Google Slides deck onto each project card"
+          >
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+            <span id="toggle-upload-label">Add Slide Images</span>
+          </button>
+
+          <button
+            onclick="window.print()"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-white bg-charcoal hover:bg-violetAccent transition-colors shadow-sm cursor-pointer"
+          >
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+            <span>Export / Print PDF</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Collapsible Slide Image Manager Banner (Visible when Add Slide Images is toggled ON) -->
+    <div id="slide-upload-banner" class="hidden bg-violetAccent-light/90 border-t border-violetAccent/20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex items-start sm:items-center gap-2.5 text-xs text-charcoal">
+          <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-violetAccent text-white font-bold shrink-0 mt-0.5 sm:mt-0">i</span>
+          <p>
+            <strong>Slide Screenshot Mode Active:</strong> Drag &amp; drop or click any project card’s media area below to replace the custom vector graphic with a PNG/JPG screenshot exported from your Google Slides deck. Images auto-save in your browser for PDF export.
+          </p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button onclick="resetAllUploadedImages()" class="px-3 py-1.5 rounded-lg bg-white border border-gray-300 text-xs font-semibold text-gray-700 hover:text-red-600 hover:border-red-300 transition-colors cursor-pointer">
+            Reset to Vector Mockups
+          </button>
+          <button onclick="toggleSlideUploadMode()" class="px-3 py-1.5 rounded-lg bg-charcoal text-white text-xs font-semibold hover:bg-violetAccent transition-colors cursor-pointer">
+            Done
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 1. Hero & Executive Positioning -->
+  <section id="top" class="relative bg-white border-b border-gray-200 editorial-grid">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-14 sm:pt-16 sm:pb-18">
+      <!-- Location & Positioning Eyebrow -->
+      <div class="flex flex-wrap items-center gap-2.5 mb-6">
+        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-violetAccent-light border border-violetAccent/20 text-xs font-semibold text-violetAccent-dark">
+          <span class="w-2 h-2 rounded-full bg-violetAccent"></span>
+          Sydney, NSW • Australia, APAC &amp; UK/Europe
+        </span>
+        <span class="inline-flex items-center px-3.5 py-1.5 rounded-full bg-gray-100 border border-gray-200 text-xs font-semibold text-gray-700">
+          Prepared for Nadia &amp; Accenture ANZ • Eminence Marketing (CL8)
+        </span>
+      </div>
+
+      <!-- Main Editorial Title -->
+      <div class="max-w-4xl">
+        <h1 class="font-editorial text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-charcoal leading-[1.08] mb-4">
+          Kiarnie Collins Grimster
+        </h1>
+        <p class="text-xl sm:text-2xl font-semibold text-violetAccent-dark tracking-tight mb-5">
+          Marketing Strategist &amp; Thought Leadership Lead
+        </p>
+        <p class="text-base sm:text-lg text-gray-600 leading-relaxed max-w-3xl mb-8">
+          9+ years translating research, customer intelligence, and executive perspectives into market authority, C-suite narratives, and high-impact commercial campaigns across global SaaS, fintech, and marketplace brands.
+        </p>
+
+        <!-- Primary Navigation & Share Actions -->
+        <div class="flex flex-wrap items-center gap-3 no-print">
+          <a href="#portfolio" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-charcoal text-white text-sm font-semibold hover:bg-violetAccent transition-colors shadow-sm">
+            Explore Selected Work (8)
+            <span aria-hidden="true">&darr;</span>
+          </a>
+          <button onclick="copyPortfolioBrief()" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white border border-gray-300 text-charcoal text-sm font-semibold hover:border-violetAccent hover:text-violetAccent transition-colors cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+            Copy Executive Summary
+          </button>
+        </div>
+      </div>
+
+      <!-- Key Career Metrics Bar (5 Crisp Consulting Cards) -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5 sm:gap-4 mt-12">
+        <!-- Metric 1 -->
+        <div class="bg-alabaster rounded-2xl p-5 border border-gray-200 hover:border-violetAccent/50 transition-colors print-break-avoid">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-violetAccent block mb-1.5">Global Reach</span>
+          <div class="font-editorial text-2xl sm:text-3xl font-bold text-charcoal mb-1">9+ Years</div>
+          <p class="text-xs text-gray-600 leading-snug">Experience across <strong class="text-charcoal">AU, APAC &amp; UK/EU</strong></p>
+        </div>
+
+        <!-- Metric 2 -->
+        <div class="bg-alabaster rounded-2xl p-5 border border-gray-200 hover:border-violetAccent/50 transition-colors print-break-avoid">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-violetAccent block mb-1.5">Commercial Impact</span>
+          <div class="font-editorial text-2xl sm:text-3xl font-bold text-charcoal mb-1">+182%</div>
+          <p class="text-xs text-gray-600 leading-snug">Partner revenue uplift (<strong class="text-charcoal">$33M TTV</strong> • Booking.com)</p>
+        </div>
+
+        <!-- Metric 3 -->
+        <div class="bg-alabaster rounded-2xl p-5 border border-gray-200 hover:border-violetAccent/50 transition-colors print-break-avoid">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-violetAccent block mb-1.5">Brand &amp; Social Scale</span>
+          <div class="font-editorial text-2xl sm:text-3xl font-bold text-charcoal mb-1">9.4M</div>
+          <p class="text-xs text-gray-600 leading-snug">Organic social impressions (<strong class="text-charcoal">+941% YoY</strong> across 11 markets)</p>
+        </div>
+
+        <!-- Metric 4 -->
+        <div class="bg-alabaster rounded-2xl p-5 border border-gray-200 hover:border-violetAccent/50 transition-colors print-break-avoid">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-violetAccent block mb-1.5">Operating Rigor</span>
+          <div class="font-editorial text-2xl sm:text-3xl font-bold text-charcoal mb-1">-50%</div>
+          <p class="text-xs text-gray-600 leading-snug">Operational workload via <strong class="text-charcoal">SLA &amp; Braze automation</strong></p>
+        </div>
+
+        <!-- Metric 5 -->
+        <div class="col-span-2 sm:col-span-1 bg-alabaster rounded-2xl p-5 border border-gray-200 hover:border-violetAccent/50 transition-colors print-break-avoid">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-violetAccent block mb-1.5">Purpose Leadership</span>
+          <div class="font-editorial text-2xl sm:text-3xl font-bold text-charcoal mb-1">$2M Raised</div>
+          <p class="text-xs text-gray-600 leading-snug">For <strong class="text-charcoal">Starlight Children’s Foundation</strong> (64k kids)</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Interactive Filterable Case Study & Campaign Portfolio -->
+  <section id="portfolio" class="py-16 sm:py-22 bg-alabaster border-b border-gray-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Section Header + Filter Bar -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-10 gap-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-violetAccent">Selected Case Studies &amp; Campaigns</span>
+          <h2 class="font-editorial text-3xl sm:text-4xl font-bold text-charcoal tracking-tight mt-1.5">
+            Portfolio of Strategic Work
+          </h2>
+          <p class="text-sm text-gray-600 mt-2 max-w-2xl">
+            Click any project card to open the full executive case study—including Challenge, Strategic Approach, Deliverables, and Measurable Commercial Outcomes.
+          </p>
+        </div>
+
+        <!-- Filter Tabs -->
+        <div id="filter-bar" class="flex flex-wrap gap-2 no-print" role="tablist" aria-label="Filter portfolio work">
+          <button data-filter="all" class="filter-btn active px-4 py-2 rounded-xl text-xs font-semibold bg-charcoal text-white transition-all cursor-pointer">
+            All Work (8)
+          </button>
+          <button data-filter="thought-leadership" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white border border-gray-200 text-gray-700 hover:border-violetAccent transition-all cursor-pointer">
+            Thought Leadership &amp; Content
+          </button>
+          <button data-filter="executive-comms" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white border border-gray-200 text-gray-700 hover:border-violetAccent transition-all cursor-pointer">
+            Executive &amp; C-Suite Comms
+          </button>
+          <button data-filter="partnerships-events" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white border border-gray-200 text-gray-700 hover:border-violetAccent transition-all cursor-pointer">
+            Commercial Partnerships &amp; Events
+          </button>
+          <button data-filter="data-ops" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white border border-gray-200 text-gray-700 hover:border-violetAccent transition-all cursor-pointer">
+            Data &amp; Marketing Ops
+          </button>
+        </div>
+      </div>
+
+      <!-- Portfolio Grid -->
+      <div id="portfolio-grid" class="grid grid-cols-1 md:grid-cols-2 gap-7">
+        <!-- Rendered dynamically by JavaScript -->
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Career Timeline & Credentials Section -->
+  <section id="experience" class="py-16 sm:py-22 bg-white border-b border-gray-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-12">
+        <span class="text-xs font-bold uppercase tracking-widest text-violetAccent">Career Trajectory</span>
+        <h2 class="font-editorial text-3xl sm:text-4xl font-bold text-charcoal tracking-tight mt-1.5">
+          Experience Across Global Tech, Fintech &amp; Marketplaces
+        </h2>
+        <p class="text-sm text-gray-600 mt-2 max-w-2xl">
+          9+ years spanning B2B enterprise SaaS, C-suite corporate communications, and multi-million-member consumer ecosystems in Sydney, APAC, and London.
+        </p>
+      </div>
+
+      <!-- Clean Editorial Career Timeline -->
+      <div class="relative border-l border-gray-300 ml-3 sm:ml-5 space-y-7">
+        <!-- 1. PayPal -->
+        <div class="relative pl-7 sm:pl-9 print-break-avoid">
+          <span class="absolute -left-[6px] top-2 w-3 h-3 rounded-full bg-violetAccent ring-4 ring-white"></span>
+          <div class="bg-alabaster rounded-2xl p-6 border border-gray-200">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <div class="flex flex-wrap items-center gap-2.5">
+                <h3 class="font-editorial text-xl font-bold text-charcoal">PayPal</h3>
+                <span class="px-2.5 py-0.5 rounded-md text-xs font-semibold bg-violetAccent-light text-violetAccent-dark">B2B Marketing Manager</span>
+              </div>
+              <span class="text-xs font-semibold text-gray-500">Sydney, NSW</span>
+            </div>
+            <p class="text-sm text-gray-600 leading-relaxed">
+              Owned B2B campaign strategy and go-to-market execution—partnering with commercial, product, and stakeholder teams to position PayPal business solutions, align multi-channel messaging, and track campaign performance.
+            </p>
+          </div>
+        </div>
+
+        <!-- 2. eBay -->
+        <div class="relative pl-7 sm:pl-9 print-break-avoid">
+          <span class="absolute -left-[6px] top-2 w-3 h-3 rounded-full bg-charcoal ring-4 ring-white"></span>
+          <div class="bg-alabaster rounded-2xl p-6 border border-gray-200">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <div class="flex flex-wrap items-center gap-2.5">
+                <h3 class="font-editorial text-xl font-bold text-charcoal">eBay</h3>
+                <span class="px-2.5 py-0.5 rounded-md text-xs font-semibold bg-white border border-gray-200 text-charcoal">C2C Campaign Specialist</span>
+              </div>
+              <span class="text-xs font-semibold text-gray-500">Sydney, NSW</span>
+            </div>
+            <p class="text-sm text-gray-600 leading-relaxed">
+              Directed consumer-to-consumer marketplace campaigns—building promotional calendars, segmenting seller and buyer cohorts, briefing creative and CRM teams, and optimizing live engagement at national scale.
+            </p>
+          </div>
+        </div>
+
+        <!-- 3. MyPlates -->
+        <div class="relative pl-7 sm:pl-9 print-break-avoid">
+          <span class="absolute -left-[6px] top-2 w-3 h-3 rounded-full bg-charcoal ring-4 ring-white"></span>
+          <div class="bg-alabaster rounded-2xl p-6 border border-gray-200">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <div class="flex flex-wrap items-center gap-2.5">
+                <h3 class="font-editorial text-xl font-bold text-charcoal">MyPlates</h3>
+                <span class="px-2.5 py-0.5 rounded-md text-xs font-semibold bg-white border border-gray-200 text-charcoal">CX &amp; Lifecycle Manager</span>
+              </div>
+              <span class="text-xs font-semibold text-gray-500">Sydney, NSW</span>
+            </div>
+            <p class="text-sm text-gray-600 leading-relaxed">
+              Owned end-to-end customer experience and lifecycle strategy across key digital touchpoints—translating audience insights into targeted retention journeys, stakeholder alignment, and measurable conversion growth.
+            </p>
+          </div>
+        </div>
+
+        <!-- 4. Cashrewards -->
+        <div class="relative pl-7 sm:pl-9 print-break-avoid">
+          <span class="absolute -left-[6px] top-2 w-3 h-3 rounded-full bg-violetAccent ring-4 ring-white"></span>
+          <div class="bg-alabaster rounded-2xl p-6 border border-gray-200">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <div class="flex flex-wrap items-center gap-2.5">
+                <h3 class="font-editorial text-xl font-bold text-charcoal">Cashrewards</h3>
+                <span class="px-2.5 py-0.5 rounded-md text-xs font-semibold bg-violetAccent-light text-violetAccent-dark">Senior Marketing Manager (2IC) • Marketing Manager APAC • Marketing Specialist</span>
+              </div>
+              <span class="text-xs font-semibold text-gray-500">2023 – 2025 • Sydney, NSW</span>
+            </div>
+            <p class="text-sm text-gray-600 leading-relaxed">
+              Served as Second-in-Command (2IC) to the Head of Marketing across a 2M+ member marketplace. Won the <strong>2024 Global Performance Marketing Award</strong> with Booking.com ($33M TTV, +182% revenue uplift), architected the first ANZ x Amazon Prime Day ecosystem, scaled event activations +250%, raised $2M for Starlight Children’s Foundation, and reduced team operational workload by 50% via SLA calculators and modular Braze automation.
+            </p>
+          </div>
+        </div>
+
+        <!-- 5. Groupon -->
+        <div class="relative pl-7 sm:pl-9 print-break-avoid">
+          <span class="absolute -left-[6px] top-2 w-3 h-3 rounded-full bg-charcoal ring-4 ring-white"></span>
+          <div class="bg-alabaster rounded-2xl p-6 border border-gray-200">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <div class="flex flex-wrap items-center gap-2.5">
+                <h3 class="font-editorial text-xl font-bold text-charcoal">Groupon</h3>
+                <span class="px-2.5 py-0.5 rounded-md text-xs font-semibold bg-white border border-gray-200 text-charcoal">Marketing Manager (AU &amp; APAC) &amp; Marketing Specialist</span>
+              </div>
+              <span class="text-xs font-semibold text-gray-500">2017 – 2023 • Sydney &amp; International</span>
+            </div>
+            <p class="text-sm text-gray-600 leading-relaxed">
+              Directed go-to-market strategy across Australia, UAE, and APAC. Scaled international social media across 11 markets and 7+ languages (+941% YoY to 9.4M monthly organic impressions), led post-lockdown recovery (+32% revenue) and Black Friday (+22% traffic), presented AU customer health insights to Global VPs at the International QBR in London, and managed major sponsorships (GWS Giants, Event Cinemas).
+            </p>
+          </div>
+        </div>
+
+        <!-- 6. SiteMinder -->
+        <div class="relative pl-7 sm:pl-9 print-break-avoid">
+          <span class="absolute -left-[6px] top-2 w-3 h-3 rounded-full bg-violetAccent ring-4 ring-white"></span>
+          <div class="bg-alabaster rounded-2xl p-6 border border-gray-200">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <div class="flex flex-wrap items-center gap-2.5">
+                <h3 class="font-editorial text-xl font-bold text-charcoal">SiteMinder</h3>
+                <span class="px-2.5 py-0.5 rounded-md text-xs font-semibold bg-violetAccent-light text-violetAccent-dark">B2B Content &amp; Marketing Coordinator</span>
+              </div>
+              <span class="text-xs font-semibold text-gray-500">2017 – 2018 • Sydney (Global B2B SaaS)</span>
+            </div>
+            <p class="text-sm text-gray-600 leading-relaxed">
+              Led global B2B thought leadership, content marketing, and demand generation across APAC, EMEA, and LATAM. Built the global customer testimonial hub (9 regional case studies &amp; videos across 30,000+ hotels), authored SEO industry research guides/eBooks for 60,000+ subscribers, hosted live/on-demand executive webinars, and executed co-branded GTM campaigns with Google, Airbnb, and Booking.com.
+            </p>
+          </div>
+        </div>
+
+        <!-- 7. Kingfisher PLC UK -->
+        <div class="relative pl-7 sm:pl-9 print-break-avoid">
+          <span class="absolute -left-[6px] top-2 w-3 h-3 rounded-full bg-charcoal ring-4 ring-white"></span>
+          <div class="bg-alabaster rounded-2xl p-6 border border-gray-200">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <div class="flex flex-wrap items-center gap-2.5">
+                <h3 class="font-editorial text-xl font-bold text-charcoal">Kingfisher PLC UK</h3>
+                <span class="px-2.5 py-0.5 rounded-md text-xs font-semibold bg-white border border-gray-200 text-charcoal">Communications Assistant (B2E)</span>
+              </div>
+              <span class="text-xs font-semibold text-gray-500">2016 – 2017 • London, United Kingdom</span>
+            </div>
+            <p class="text-sm text-gray-600 leading-relaxed">
+              Member of the Group HQ Communications team during the €800M "One Kingfisher" transformation across 72,000+ international employees and 9 European countries. Worked directly with the Group CEO and European Brand &amp; Marketing Directors to produce monthly executive video narratives and facilitate C-suite strategy days in London, Paris, and Barcelona.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Education & Credentials Section -->
+  <section id="credentials" class="py-16 sm:py-22 bg-alabaster border-b border-gray-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-10">
+        <span class="text-xs font-bold uppercase tracking-widest text-violetAccent">Academic &amp; Executive Credentials</span>
+        <h2 class="font-editorial text-3xl sm:text-4xl font-bold text-charcoal tracking-tight mt-1.5">
+          Education &amp; Certifications
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- University Degree Card (5 Cols) -->
+        <div class="lg:col-span-5 bg-charcoal text-white rounded-2xl p-7 sm:p-8 flex flex-col justify-between shadow-sm print-break-avoid">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-white/10 text-violetAccent-subtle text-xs font-semibold mb-4">
+              Tertiary Degree
+            </span>
+            <h3 class="font-editorial text-2xl font-bold mb-2">The University of Sydney</h3>
+            <p class="text-base font-medium text-gray-200 mb-4">
+              Bachelor of Arts — English Literature &amp; Cultural Studies
+            </p>
+            <p class="text-xs sm:text-sm text-gray-400 leading-relaxed">
+              Academic Distinctions in Consumer Cultures, Everyday Life: Theories &amp; Practices, and Travellers’ Tales—grounding executive storytelling, editorial rigor, and audience psychology.
+            </p>
+          </div>
+          <div class="mt-6 pt-5 border-t border-white/15 flex items-center justify-between text-xs text-gray-300">
+            <span>Sydney, NSW</span>
+            <span class="font-semibold text-white">2012 – 2015</span>
+          </div>
+        </div>
+
+        <!-- 2025-2026 Certifications Grid (7 Cols) -->
+        <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <!-- Cert 1 -->
+          <div class="bg-white rounded-2xl p-5 border border-gray-200 print-break-avoid">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-violetAccent">Digital Marketing Institute</span>
+              <span class="text-xs font-semibold text-gray-500">Mar 2026</span>
+            </div>
+            <h4 class="font-semibold text-base text-charcoal mb-1">Advanced AI for Digital Marketing</h4>
+            <p class="text-xs text-gray-600">Certified Specialist • GenAI content intelligence, executive workflow acceleration &amp; campaign optimization.</p>
+          </div>
+
+          <!-- Cert 2 -->
+          <div class="bg-white rounded-2xl p-5 border border-gray-200 print-break-avoid">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-violetAccent">Digital Marketing Institute</span>
+              <span class="text-xs font-semibold text-gray-500">Jan – Feb 2026</span>
+            </div>
+            <h4 class="font-semibold text-base text-charcoal mb-1">Paid Search (PPC) &amp; SEO Certified</h4>
+            <p class="text-xs text-gray-600">Certified Digital Marketing Associate • Search authority, organic discoverability &amp; thought-leadership distribution.</p>
+          </div>
+
+          <!-- Cert 3 -->
+          <div class="bg-white rounded-2xl p-5 border border-gray-200 print-break-avoid">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-violetAccent">Braze</span>
+              <span class="text-xs font-semibold text-gray-500">Jul 2025</span>
+            </div>
+            <h4 class="font-semibold text-base text-charcoal mb-1">Braze Certified Practitioner</h4>
+            <p class="text-xs text-gray-600">Customer lifecycle architecture, behavioral segmentation &amp; modular Liquid HTML automation.</p>
+          </div>
+
+          <!-- Cert 4 -->
+          <div class="bg-white rounded-2xl p-5 border border-gray-200 print-break-avoid">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-violetAccent">AIM &amp; IAB Australia</span>
+              <span class="text-xs font-semibold text-gray-500">2025</span>
+            </div>
+            <h4 class="font-semibold text-base text-charcoal mb-1">Presenting with Impact &amp; IAB Mentorship</h4>
+            <p class="text-xs text-gray-600">Australian Institute of Management (Jun 2025) &amp; IAB Australia Mentorship Programme (Feb 2025).</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Executive Footer -->
+  <footer class="bg-charcoal text-white py-14">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-8 pb-10 border-b border-white/15">
+        <div class="max-w-2xl">
+          <span class="inline-block px-3 py-1 rounded-full bg-white/10 text-xs font-semibold text-violetAccent-subtle mb-3">
+            Sydney, NSW • Prepared for Accenture ANZ
+          </span>
+          <h2 class="font-editorial text-2xl sm:text-3xl font-bold tracking-tight mb-2.5">
+            Kiarnie Collins Grimster — Executive Portfolio
+          </h2>
+          <p class="text-sm text-gray-300 leading-relaxed">
+            Built for Nadia and the Accenture ANZ Marketing &amp; Communications hiring team. Use the buttons to copy a concise summary or export a clean executive PDF dossier.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 no-print">
+          <button onclick="copyPortfolioBrief()" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-violetAccent hover:bg-violetAccent-dark text-white text-sm font-semibold transition-colors shadow-sm cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+            Copy Executive Summary
+          </button>
+          <button onclick="window.print()" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white text-sm font-semibold transition-colors cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+            Export / Print PDF
+          </button>
+        </div>
+      </div>
+
+      <div class="pt-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-gray-400">
+        <span><strong class="text-white">Kiarnie Collins Grimster</strong> • Sydney, NSW</span>
+        <span>Eminence Marketing Associate Manager (Career Level 8) Portfolio</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Case Study Slide-Out / Modal Detail View -->
+  <div id="case-modal" class="fixed inset-0 z-50 hidden overflow-y-auto no-print" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+    <!-- Backdrop -->
+    <div id="modal-backdrop" class="fixed inset-0 bg-charcoal/70 backdrop-blur-sm transition-opacity"></div>
+
+    <!-- Modal Panel -->
+    <div class="flex min-h-full items-center justify-center p-4 sm:p-6">
+      <div class="relative w-full max-w-3xl transform overflow-hidden rounded-2xl bg-white text-left shadow-2xl transition-all border border-gray-200">
+        <!-- Top Violet Bar -->
+        <div class="h-1.5 w-full bg-violetAccent"></div>
+
+        <!-- Modal Header -->
+        <div class="px-6 pt-6 pb-4 sm:px-8 sm:pt-7 border-b border-gray-100 flex items-start justify-between gap-4">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-2">
+              <span id="modal-company" class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-violetAccent-light text-violetAccent-dark"></span>
+              <span id="modal-category-label" class="text-xs font-semibold text-gray-500"></span>
+            </div>
+            <h3 id="modal-title" class="font-editorial text-2xl sm:text-3xl font-bold text-charcoal leading-tight"></h3>
+          </div>
+          <button id="close-modal-btn" type="button" class="rounded-xl p-2 text-gray-400 hover:bg-alabaster hover:text-charcoal transition-colors cursor-pointer" aria-label="Close modal">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+
+        <!-- Modal Body -->
+        <div class="px-6 py-6 sm:px-8 space-y-6 max-h-[78vh] overflow-y-auto">
+          <!-- Visual Banner Inside Modal (Shows uploaded screenshot or SVG) -->
+          <div id="modal-visual-container" class="rounded-xl overflow-hidden border border-gray-200 bg-alabaster"></div>
+
+          <!-- Headline Metric Highlight -->
+          <div class="bg-alabaster rounded-xl p-4 border border-gray-200 flex items-center gap-3.5">
+            <div class="w-10 h-10 rounded-lg bg-violetAccent text-white flex items-center justify-center font-bold text-xs shrink-0">
+              KPI
+            </div>
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-gray-500 block">Headline Outcome</span>
+              <p id="modal-metric" class="font-semibold text-base sm:text-lg text-charcoal"></p>
+            </div>
+          </div>
+
+          <!-- Challenge & Strategic Approach -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div class="bg-white rounded-xl p-5 border border-gray-200">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-violetAccent mb-2">The Challenge</h4>
+              <p id="modal-challenge" class="text-sm text-gray-600 leading-relaxed"></p>
+            </div>
+            <div class="bg-white rounded-xl p-5 border border-gray-200">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-violetAccent mb-2">Strategic Approach</h4>
+              <p id="modal-approach" class="text-sm text-gray-600 leading-relaxed"></p>
+            </div>
+          </div>
+
+          <!-- Deliverables & Measurable Impact -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <h4 class="text-xs font-bold uppercase tracking-wider text-charcoal mb-3">Key Deliverables</h4>
+              <ul id="modal-deliverables" class="space-y-2 text-sm text-gray-700"></ul>
+            </div>
+            <div>
+              <h4 class="text-xs font-bold uppercase tracking-wider text-charcoal mb-3">Measurable Impact</h4>
+              <ul id="modal-impact" class="space-y-2 text-sm text-gray-700"></ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Modal Footer -->
+        <div class="px-6 py-4 sm:px-8 bg-alabaster border-t border-gray-200 flex items-center justify-between">
+          <button onclick="triggerSlideUploadForModal()" class="text-xs font-semibold text-violetAccent-dark hover:underline cursor-pointer">
+            + Upload Slide Image for This Project
+          </button>
+          <button id="close-modal-footer-btn" type="button" class="px-4 py-2 rounded-lg bg-charcoal text-white text-xs font-semibold hover:bg-violetAccent transition-colors cursor-pointer">
+            Close Case Study
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden File Input & Clipboard Buffer -->
+  <input type="file" id="slide-file-input" accept="image/png,image/jpeg,image/webp" class="hidden" />
+  <textarea id="clipboard-buffer" class="sr-only" aria-hidden="true"></textarea>
+
+  <script>
+    // Custom Editorial SVG Visual Mockups for Each Case Study
+    const svgVisuals = {
+      'siteminder-hub': `
+        <svg viewBox="0 0 640 240" class="w-full h-44 sm:h-48 object-cover block" xmlns="http://www.w3.org/2000/svg">
+          <rect width="640" height="240" fill="#F3E8FF"/>
+          <rect x="28" y="24" width="350" height="192" rx="12" fill="#FFFFFF" stroke="#DDD6FE" stroke-width="1.5"/>
+          <rect x="46" y="42" width="110" height="18" rx="4" fill="#7C3AED"/>
+          <text x="56" y="54" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="9" font-weight="700">THOUGHT LEADERSHIP</text>
+          <text x="46" y="82" fill="#111827" font-family="Playfair Display, Georgia, serif" font-size="16" font-weight="700">Global Content &amp; Webinar Hub</text>
+          <text x="46" y="102" fill="#4B5563" font-family="Inter, sans-serif" font-size="11">30,000+ Hotels • 60k+ Subscribers • 9 Languages</text>
+          <rect x="46" y="122" width="96" height="72" rx="8" fill="#FAFAFA" stroke="#E5E7EB"/>
+          <text x="56" y="146" fill="#7C3AED" font-family="Inter, sans-serif" font-size="15" font-weight="700">9 Hubs</text>
+          <text x="56" y="164" fill="#6B7280" font-family="Inter, sans-serif" font-size="9">Regional Case</text>
+          <text x="56" y="176" fill="#6B7280" font-family="Inter, sans-serif" font-size="9">Studies &amp; Video</text>
+          <rect x="154" y="122" width="96" height="72" rx="8" fill="#FAFAFA" stroke="#E5E7EB"/>
+          <text x="164" y="146" fill="#111827" font-family="Inter, sans-serif" font-size="15" font-weight="700">60,000+</text>
+          <text x="164" y="164" fill="#6B7280" font-family="Inter, sans-serif" font-size="9">Weekly B2B</text>
+          <text x="164" y="176" fill="#6B7280" font-family="Inter, sans-serif" font-size="9">Subscribers</text>
+          <rect x="262" y="122" width="98" height="72" rx="8" fill="#FAFAFA" stroke="#E5E7EB"/>
+          <text x="272" y="146" fill="#111827" font-family="Inter, sans-serif" font-size="15" font-weight="700">&lt; 2 Wks</text>
+          <text x="272" y="164" fill="#6B7280" font-family="Inter, sans-serif" font-size="9">Global Launch</text>
+          <text x="272" y="176" fill="#6B7280" font-family="Inter, sans-serif" font-size="9">Turnaround</text>
+          <rect x="396" y="24" width="216" height="192" rx="12" fill="#111827"/>
+          <text x="416" y="54" fill="#C4B5FD" font-family="Inter, sans-serif" font-size="9" font-weight="700">CO-BRANDED GTM PARTNERS</text>
+          <rect x="416" y="70" width="176" height="32" rx="6" fill="#1F2937"/>
+          <text x="430" y="90" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="11" font-weight="600">Google Hotel Ads</text>
+          <rect x="416" y="112" width="176" height="32" rx="6" fill="#1F2937"/>
+          <text x="430" y="132" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="11" font-weight="600">Airbnb Global Alliance</text>
+          <rect x="416" y="154" width="176" height="32" rx="6" fill="#1F2937"/>
+          <text x="430" y="174" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="11" font-weight="600">Booking.com Webinars</text>
+        </svg>`,
+      'kingfisher-csuite': `
+        <svg viewBox="0 0 640 240" class="w-full h-44 sm:h-48 object-cover block" xmlns="http://www.w3.org/2000/svg">
+          <rect width="640" height="240" fill="#111827"/>
+          <circle cx="560" cy="40" r="110" fill="#7C3AED" fill-opacity="0.18"/>
+          <rect x="32" y="28" width="576" height="184" rx="12" fill="#1F2937" stroke="#374151" stroke-width="1"/>
+          <text x="54" y="56" fill="#C4B5FD" font-family="Inter, sans-serif" font-size="10" font-weight="700">C-SUITE &amp; EUROPEAN TRANSFORMATION COMMUNICATIONS</text>
+          <text x="54" y="84" fill="#FFFFFF" font-family="Playfair Display, Georgia, serif" font-size="19" font-weight="700">Kingfisher PLC • €800M "One Kingfisher" Narrative</text>
+          <line x1="54" y1="102" x2="586" y2="102" stroke="#374151" stroke-width="1"/>
+          <rect x="54" y="118" width="164" height="74" rx="8" fill="#111827"/>
+          <text x="68" y="142" fill="#A78BFA" font-family="Inter, sans-serif" font-size="13" font-weight="700">Group CEO Comms</text>
+          <text x="68" y="160" fill="#D1D5DB" font-family="Inter, sans-serif" font-size="10">Monthly video briefings</text>
+          <text x="68" y="174" fill="#D1D5DB" font-family="Inter, sans-serif" font-size="10">to 72,000+ staff</text>
+          <rect x="234" y="118" width="164" height="74" rx="8" fill="#111827"/>
+          <text x="248" y="142" fill="#A78BFA" font-family="Inter, sans-serif" font-size="13" font-weight="700">London • Paris</text>
+          <text x="248" y="160" fill="#D1D5DB" font-family="Inter, sans-serif" font-size="10">Barcelona &amp; Lille C-suite</text>
+          <text x="248" y="174" fill="#D1D5DB" font-family="Inter, sans-serif" font-size="10">strategy summits</text>
+          <rect x="414" y="118" width="172" height="74" rx="8" fill="#111827"/>
+          <text x="428" y="142" fill="#A78BFA" font-family="Inter, sans-serif" font-size="13" font-weight="700">9 Countries</text>
+          <text x="428" y="160" fill="#D1D5DB" font-family="Inter, sans-serif" font-size="10">Unified brand &amp; investor</text>
+          <text x="428" y="174" fill="#D1D5DB" font-family="Inter, sans-serif" font-size="10">narrative alignment</text>
+        </svg>`,
+      'booking-award': `
+        <svg viewBox="0 0 640 240" class="w-full h-44 sm:h-48 object-cover block" xmlns="http://www.w3.org/2000/svg">
+          <rect width="640" height="240" fill="#F5F3FF"/>
+          <rect x="30" y="24" width="580" height="192" rx="12" fill="#FFFFFF" stroke="#DDD6FE" stroke-width="1.5"/>
+          <rect x="52" y="42" width="230" height="22" rx="6" fill="#7C3AED"/>
+          <text x="64" y="56" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="9.5" font-weight="700">2024 GLOBAL PERFORMANCE AWARD WINNER</text>
+          <text x="52" y="88" fill="#111827" font-family="Playfair Display, Georgia, serif" font-size="19" font-weight="700">Booking.com Bespoke Client Strategy Plan</text>
+          <!-- Bar Chart Visualization -->
+          <rect x="52" y="112" width="125" height="84" rx="8" fill="#FAFAFA" stroke="#E5E7EB"/>
+          <text x="66" y="142" fill="#7C3AED" font-family="Inter, sans-serif" font-size="20" font-weight="800">+182%</text>
+          <text x="66" y="160" fill="#111827" font-family="Inter, sans-serif" font-size="10" font-weight="600">Revenue Uplift</text>
+          <text x="66" y="174" fill="#6B7280" font-family="Inter, sans-serif" font-size="9">vs. 30% benchmark</text>
+          <rect x="190" y="112" width="125" height="84" rx="8" fill="#FAFAFA" stroke="#E5E7EB"/>
+          <text x="204" y="142" fill="#111827" font-family="Inter, sans-serif" font-size="20" font-weight="800">$33M</text>
+          <text x="204" y="160" fill="#111827" font-family="Inter, sans-serif" font-size="10" font-weight="600">Total TTV Driven</text>
+          <text x="204" y="174" fill="#6B7280" font-family="Inter, sans-serif" font-size="9">30.5K active users</text>
+          <rect x="328" y="112" width="125" height="84" rx="8" fill="#FAFAFA" stroke="#E5E7EB"/>
+          <text x="342" y="142" fill="#111827" font-family="Inter, sans-serif" font-size="20" font-weight="800">+35%</text>
+          <text x="342" y="160" fill="#111827" font-family="Inter, sans-serif" font-size="10" font-weight="600">Avg Order Spend</text>
+          <text x="342" y="174" fill="#6B7280" font-family="Inter, sans-serif" font-size="9">74K gross bookings</text>
+          <rect x="466" y="112" width="122" height="84" rx="8" fill="#111827"/>
+          <text x="480" y="142" fill="#C4B5FD" font-family="Inter, sans-serif" font-size="19" font-weight="800">+973%</text>
+          <text x="480" y="160" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="10" font-weight="600">Single-Day Surge</text>
+          <text x="480" y="174" fill="#9CA3AF" font-family="Inter, sans-serif" font-size="9">Peak burst window</text>
+        </svg>`,
+      'anz-amazon': `
+        <svg viewBox="0 0 640 240" class="w-full h-44 sm:h-48 object-cover block" xmlns="http://www.w3.org/2000/svg">
+          <rect width="640" height="240" fill="#F3F4F6"/>
+          <rect x="28" y="24" width="584" height="192" rx="12" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+          <text x="50" y="54" fill="#7C3AED" font-family="Inter, sans-serif" font-size="10" font-weight="700">THREE-WAY ENTERPRISE ECOSYSTEM &amp; LIVE ACTIVATIONS</text>
+          <text x="50" y="82" fill="#111827" font-family="Playfair Display, Georgia, serif" font-size="18" font-weight="700">ANZ x Amazon Prime Day &amp; +250% Event Scale</text>
+          <!-- Ecosystem Nodes -->
+          <rect x="50" y="106" width="150" height="42" rx="8" fill="#111827"/>
+          <text x="76" y="131" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="12" font-weight="700">ANZ Loyalty</text>
+          <line x1="200" y1="127" x2="245" y2="127" stroke="#7C3AED" stroke-width="2.5"/>
+          <rect x="245" y="106" width="150" height="42" rx="8" fill="#7C3AED"/>
+          <text x="266" y="131" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="12" font-weight="700">Cashrewards</text>
+          <line x1="395" y1="127" x2="440" y2="127" stroke="#7C3AED" stroke-width="2.5"/>
+          <rect x="440" y="106" width="150" height="42" rx="8" fill="#111827"/>
+          <text x="462" y="131" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="12" font-weight="700">Amazon Prime</text>
+          <text x="50" y="176" fill="#111827" font-family="Inter, sans-serif" font-size="12" font-weight="700">24% of all qualifying bonus users driven by ANZ cohort</text>
+          <text x="50" y="194" fill="#6B7280" font-family="Inter, sans-serif" font-size="11">Scaled live brand activations from 7 to 25 (+250%) including GWS Giants AFL game-days</text>
+        </svg>`,
+      'groupon-social': `
+        <svg viewBox="0 0 640 240" class="w-full h-44 sm:h-48 object-cover block" xmlns="http://www.w3.org/2000/svg">
+          <rect width="640" height="240" fill="#EDE9FE"/>
+          <rect x="28" y="24" width="584" height="192" rx="12" fill="#FFFFFF" stroke="#DDD6FE" stroke-width="1.5"/>
+          <text x="50" y="54" fill="#7C3AED" font-family="Inter, sans-serif" font-size="10" font-weight="700">11 INTERNATIONAL MARKETS • 7+ LANGUAGES • LONDON QBR</text>
+          <text x="50" y="82" fill="#111827" font-family="Playfair Display, Georgia, serif" font-size="18" font-weight="700">Multi-Market Viral Social &amp; Post-Lockdown Recovery</text>
+          <!-- Ascending Trend Bars -->
+          <rect x="52" y="160" width="28" height="36" rx="4" fill="#DDD6FE"/>
+          <rect x="90" y="144" width="28" height="52" rx="4" fill="#C4B5FD"/>
+          <rect x="128" y="124" width="28" height="72" rx="4" fill="#A78BFA"/>
+          <rect x="166" y="102" width="28" height="94" rx="4" fill="#7C3AED"/>
+          <text x="216" y="130" fill="#111827" font-family="Inter, sans-serif" font-size="22" font-weight="800">9.4M / mo</text>
+          <text x="216" y="148" fill="#7C3AED" font-family="Inter, sans-serif" font-size="11" font-weight="700">+941% YoY Organic Impressions (58M Annual)</text>
+          <text x="216" y="172" fill="#4B5563" font-family="Inter, sans-serif" font-size="11">• +32% Revenue via "So Ready" recovery campaign</text>
+          <text x="216" y="189" fill="#4B5563" font-family="Inter, sans-serif" font-size="11">• +22% Black Friday traffic • Presented AU QBR in London</text>
+        </svg>`,
+      'shop4starlight': `
+        <svg viewBox="0 0 640 240" class="w-full h-44 sm:h-48 object-cover block" xmlns="http://www.w3.org/2000/svg">
+          <rect width="640" height="240" fill="#111827"/>
+          <rect x="30" y="24" width="580" height="192" rx="12" fill="#1F2937" stroke="#374151" stroke-width="1"/>
+          <rect x="52" y="42" width="245" height="22" rx="6" fill="#7C3AED"/>
+          <text x="64" y="56" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="9.5" font-weight="700">NSW STATE AWARD &amp; NATIONAL COMMENDATION</text>
+          <text x="52" y="90" fill="#FFFFFF" font-family="Playfair Display, Georgia, serif" font-size="20" font-weight="700">Shop4Starlight Purpose-Led National Campaign</text>
+          <rect x="52" y="114" width="165" height="80" rx="8" fill="#111827"/>
+          <text x="68" y="146" fill="#C4B5FD" font-family="Inter, sans-serif" font-size="22" font-weight="800">$2.0M</text>
+          <text x="68" y="166" fill="#E5E7EB" font-family="Inter, sans-serif" font-size="10.5">Donated to Starlight</text>
+          <text x="68" y="180" fill="#9CA3AF" font-family="Inter, sans-serif" font-size="9.5">Children’s Foundation</text>
+          <rect x="232" y="114" width="165" height="80" rx="8" fill="#111827"/>
+          <text x="248" y="146" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="22" font-weight="800">64,000</text>
+          <text x="248" y="166" fill="#E5E7EB" font-family="Inter, sans-serif" font-size="10.5">Sick Children Supported</text>
+          <text x="248" y="180" fill="#9CA3AF" font-family="Inter, sans-serif" font-size="9.5">Across Australia</text>
+          <rect x="412" y="114" width="176" height="80" rx="8" fill="#111827"/>
+          <text x="428" y="144" fill="#A78BFA" font-family="Inter, sans-serif" font-size="13" font-weight="700">FIA Awards 2024</text>
+          <text x="428" y="164" fill="#E5E7EB" font-family="Inter, sans-serif" font-size="10">NSW State Winner &amp;</text>
+          <text x="428" y="178" fill="#E5E7EB" font-family="Inter, sans-serif" font-size="10">National Commendation</text>
+        </svg>`,
+      'data-ops': `
+        <svg viewBox="0 0 640 240" class="w-full h-44 sm:h-48 object-cover block" xmlns="http://www.w3.org/2000/svg">
+          <rect width="640" height="240" fill="#F8FAFC"/>
+          <rect x="28" y="24" width="584" height="192" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+          <text x="50" y="54" fill="#7C3AED" font-family="Inter, sans-serif" font-size="10" font-weight="700">OPERATING MODELS • SLA ARCHITECTURE • BRAZE AUTOMATION</text>
+          <text x="50" y="82" fill="#111827" font-family="Playfair Display, Georgia, serif" font-size="18" font-weight="700">Scalable Marketing Systems &amp; Forecasting Models</text>
+          <rect x="50" y="106" width="175" height="88" rx="8" fill="#F3E8FF"/>
+          <text x="66" y="138" fill="#7C3AED" font-family="Inter, sans-serif" font-size="22" font-weight="800">-50%</text>
+          <text x="66" y="158" fill="#111827" font-family="Inter, sans-serif" font-size="11" font-weight="700">Team Workload</text>
+          <text x="66" y="174" fill="#4B5563" font-family="Inter, sans-serif" font-size="9.5">Modular Braze &amp; Offer IDs</text>
+          <rect x="238" y="106" width="175" height="88" rx="8" fill="#FAFAFA" stroke="#E5E7EB"/>
+          <text x="254" y="138" fill="#111827" font-family="Inter, sans-serif" font-size="22" font-weight="800">49.16%</text>
+          <text x="254" y="158" fill="#111827" font-family="Inter, sans-serif" font-size="11" font-weight="700">App Transaction Share</text>
+          <text x="254" y="174" fill="#4B5563" font-family="Inter, sans-serif" font-size="9.5">Record adoption +16% YoY</text>
+          <rect x="426" y="106" width="164" height="88" rx="8" fill="#111827"/>
+          <text x="442" y="136" fill="#C4B5FD" font-family="Inter, sans-serif" font-size="13" font-weight="700">Custom Models</text>
+          <text x="442" y="156" fill="#E5E7EB" font-family="Inter, sans-serif" font-size="10">• SLA Workback Tool</text>
+          <text x="442" y="172" fill="#E5E7EB" font-family="Inter, sans-serif" font-size="10">• Run Rate Forecaster</text>
+        </svg>`,
+      'paypal-ebay-myplates': `
+        <svg viewBox="0 0 640 240" class="w-full h-44 sm:h-48 object-cover block" xmlns="http://www.w3.org/2000/svg">
+          <rect width="640" height="240" fill="#F3E8FF"/>
+          <rect x="28" y="24" width="584" height="192" rx="12" fill="#FFFFFF" stroke="#DDD6FE" stroke-width="1.5"/>
+          <text x="50" y="54" fill="#7C3AED" font-family="Inter, sans-serif" font-size="10" font-weight="700">B2B FINTECH • C2C MARKETPLACE • DIGITAL CX LIFECYCLE</text>
+          <text x="50" y="82" fill="#111827" font-family="Playfair Display, Georgia, serif" font-size="18" font-weight="700">PayPal, eBay &amp; MyPlates Multi-Channel Execution</text>
+          <rect x="50" y="106" width="172" height="88" rx="8" fill="#111827"/>
+          <text x="66" y="132" fill="#C4B5FD" font-family="Inter, sans-serif" font-size="13" font-weight="700">PayPal</text>
+          <text x="66" y="150" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="10.5" font-weight="600">B2B Marketing Manager</text>
+          <text x="66" y="168" fill="#9CA3AF" font-family="Inter, sans-serif" font-size="9.5">Enterprise &amp; merchant</text>
+          <text x="66" y="180" fill="#9CA3AF" font-family="Inter, sans-serif" font-size="9.5">GTM &amp; stakeholder comms</text>
+          <rect x="234" y="106" width="172" height="88" rx="8" fill="#FAFAFA" stroke="#E5E7EB"/>
+          <text x="250" y="132" fill="#7C3AED" font-family="Inter, sans-serif" font-size="13" font-weight="700">eBay</text>
+          <text x="250" y="150" fill="#111827" font-family="Inter, sans-serif" font-size="10.5" font-weight="600">C2C Campaign Specialist</text>
+          <text x="250" y="168" fill="#6B7280" font-family="Inter, sans-serif" font-size="9.5">Segmented buyer/seller</text>
+          <text x="250" y="180" fill="#6B7280" font-family="Inter, sans-serif" font-size="9.5">marketplace activations</text>
+          <rect x="418" y="106" width="172" height="88" rx="8" fill="#FAFAFA" stroke="#E5E7EB"/>
+          <text x="434" y="132" fill="#7C3AED" font-family="Inter, sans-serif" font-size="13" font-weight="700">MyPlates</text>
+          <text x="434" y="150" fill="#111827" font-family="Inter, sans-serif" font-size="10.5" font-weight="600">CX &amp; Lifecycle Manager</text>
+          <text x="434" y="168" fill="#6B7280" font-family="Inter, sans-serif" font-size="9.5">End-to-end digital CX &amp;</text>
+          <text x="434" y="180" fill="#6B7280" font-family="Inter, sans-serif" font-size="9.5">retention journeys</text>
+        </svg>`
+    };
+
+    // 8 Detailed Portfolio Case Studies
+    const portfolioItems = [
+      {
+        id: 'siteminder-hub',
+        company: 'SiteMinder & Little Hotelier',
+        categories: ['thought-leadership'],
+        categoryLabel: 'Thought Leadership & Content',
+        title: 'SiteMinder Global Content & Webinar Hub',
+        metric: '30,000+ Hotels • 60,000+ Subscribers • Co-Branded GTM with Google, Airbnb & Booking.com',
+        summary: 'Built global customer testimonial hub (9 regional case studies & videos), B2B industry research guides/eBooks for 60,000+ subscribers, and live/on-demand executive webinars; co-branded GTM with Google, Airbnb, and Booking.com.',
+        challenge: 'SiteMinder needed credible, proof-backed B2B thought leadership and customer evidence across global accommodation markets to support a major website relaunch and arm regional sales teams—delivered within an aggressive two-week launch window.',
+        approach: 'Created a unified editorial storytelling architecture ("Every hotel has a story") pairing localized written proof, on-location video testimonials, SEO research guides, and live webinars with senior industry specialists.',
+        deliverables: [
+          'Global customer testimonial hub representing 30,000+ hotels across 9 regional case studies',
+          'On-location executive & customer video stories produced in Sydney and Manila',
+          'B2B industry research guides, eBooks, and weekly newsletters reaching 60,000+ subscribers',
+          'Live & on-demand executive webinars plus co-branded GTM campaigns with Google, Airbnb, and Booking.com'
+        ],
+        impact: [
+          'Delivered complete global content hub and video suite in under 2 weeks for homepage relaunch',
+          'Sustained engagement across 60,000+ blog subscribers and 30,000+ webinar digest subscribers',
+          'Lifted website conversion rates and consistently achieved quarterly Salesforce MQL/SQL targets'
+        ]
+      },
+      {
+        id: 'kingfisher-csuite',
+        company: 'Kingfisher PLC (UK & Europe)',
+        categories: ['executive-comms'],
+        categoryLabel: 'Executive & C-Suite Comms',
+        title: 'Kingfisher PLC Transformation & C-Suite Narratives',
+        metric: '72,000+ International Workforce • €800M Transformation • Paris & Barcelona Summits',
+        summary: 'Worked directly with the Group CEO and European leadership across a major international retail workforce to craft strategic transformation narratives and facilitate C-suite strategy days in Paris and Barcelona.',
+        challenge: 'During the €800M "One Kingfisher" transformation unifying major European retail banners across 9 countries and 8 languages, leadership needed cohesive, authoritative narratives connecting C-suite vision with 72,000+ employees.',
+        approach: 'Partnered directly with the Group CEO and European Brand & Marketing Directors to translate complex boardroom strategy into monthly executive video updates, brand films, and high-touch leadership summits.',
+        deliverables: [
+          'Monthly executive video communications filmed and produced directly with Group CEO Véronique Laury',
+          'Strategic brand & transformation films produced on location in London and Lille',
+          'End-to-end curation and facilitation of C-suite Leadership Days in London, Paris, and Barcelona',
+          'Multi-market executive briefings aligned with corporate PR and investor communications'
+        ],
+        impact: [
+          'Aligned transformation messaging across 72,000+ employees and 1,300+ stores in 9 European countries',
+          'Delivered seamless, high-stakes C-suite strategy forums across London, Paris, and Barcelona',
+          'Maintained narrative consistency across internal leadership updates and FTSE 100 corporate announcements'
+        ]
+      },
+      {
+        id: 'booking-award',
+        company: 'Cashrewards',
+        categories: ['partnerships-events'],
+        categoryLabel: 'Commercial Partnerships & Events',
+        title: 'Booking.com Award-Winning Client Strategy Plan',
+        metric: '+182% Revenue Uplift • $33M TTV • +973% Single-Day Surge • 2024 Global Award Winner',
+        summary: 'Led bespoke CSP driving +182% revenue uplift, +35% average spend, $33M TTV, 30.5K active users, and +973% single-day TTV surge; won the 2024 Global Performance Marketing Award for Best Partnership.',
+        challenge: 'In a crowded travel vertical, Booking.com needed a differentiated multi-quarter growth strategy that moved beyond standard tactical offers to capture high-value travelers and outperform category benchmarks.',
+        approach: 'Architected a bespoke Client Strategy Plan (CSP) combining predictive audience segmentation, synchronized multi-channel burst activations, dynamic creative, and executive performance reporting.',
+        deliverables: [
+          'Bespoke multi-quarter Client Strategy Plan tailored to Booking.com commercial objectives',
+          'Custom behavioral audience segmentation targeting high-intent travel bookers',
+          'Coordinated cross-channel bursts across app, web, email, push, and partner placements',
+          'Executive post-campaign ROI analysis and global award submission'
+        ],
+        impact: [
+          'Won Best Partnership at the 2024 Global Performance Marketing Awards',
+          'Delivered +182% revenue uplift (vs. 30% category benchmark) and +35% higher average spend',
+          'Generated $33M TTV, 30.5K active users, 74K gross bookings, and a +973% single-day TTV surge'
+        ]
+      },
+      {
+        id: 'anz-amazon',
+        company: 'Cashrewards',
+        categories: ['partnerships-events'],
+        categoryLabel: 'Commercial Partnerships & Events',
+        title: 'ANZ x Amazon Prime Day Ecosystem & Live Activations',
+        metric: '24% of Qualifying Bonus Users • +250% Event Activation Scale (7 to 25 Events)',
+        summary: 'Architected first-of-its-kind cashback ecosystem integrating Amazon Prime Day, ANZ loyalty, and Cashrewards (ANZ customers drove 24% of qualified bonus users); scaled event activations by 250%+ (7 to 25 events, GWS Giants game-day activations).',
+        challenge: 'Integrating three major commercial ecosystems—Amazon Prime Day, ANZ Bank loyalty, and Cashrewards—required precision audience governance and seamless alignment across commercial, data, and legal stakeholders.',
+        approach: 'Collaborated closely with Data, Strategic Partnerships, and Executive sponsors to engineer custom ANZ-linked eligibility cohorts while scaling experiential live brand activations nationwide.',
+        deliverables: [
+          'First-of-its-kind three-way go-to-market ecosystem across Amazon Prime Day, ANZ loyalty, and Cashrewards',
+          'Custom audience segmentation unlocking exclusive stacked member rewards for ANZ cardholders',
+          'National experiential activation program scaling from 7 to 25 live events (+250%)',
+          'GWS Giants AFL sponsorship game-day activations, on-field branding, and live fan engagement'
+        ],
+        impact: [
+          'ANZ-linked customers drove 24% of all users who qualified for the Prime Day bonus',
+          'Scaled live experiential brand activations by 250%+ (from 7 to 25 events)',
+          'Established a repeatable blueprint for co-branded banking and enterprise retail ecosystems'
+        ]
+      },
+      {
+        id: 'groupon-social',
+        company: 'Groupon International',
+        categories: ['thought-leadership', 'executive-comms'],
+        categoryLabel: 'Thought Leadership & Content • Executive Comms',
+        title: 'Multi-Market Brand & Viral Social Engine (11 Markets)',
+        metric: '9.4M Organic Impressions (+941% YoY) • +32% Recovery Revenue • London QBR',
+        summary: 'Spearheaded social strategy across 11 markets and 7+ languages, achieving 9.4M organic impressions (+941% YoY) and launching the post-lockdown "So Ready" campaign (+32% revenue) and 22% Black Friday traffic lift; flew to London to present customer health insights at International QBR.',
+        challenge: 'During and following prolonged COVID-19 lockdowns, Groupon needed to rebuild organic brand momentum across 11 international markets while leading Australia’s phased commercial reopening.',
+        approach: 'Built scalable multilingual creative frameworks across 11 countries, launched the phased "So #@$%ing Ready" recovery campaign, and synthesized deep customer cohort analytics for global VPs in London.',
+        deliverables: [
+          'International social media operating model across 11 markets and 7+ languages (58M annual impressions)',
+          'Phased omni-channel post-lockdown recovery campaign ("So #@$%ing Ready") and Black Friday playbook',
+          'Executive presentation in London at the International QBR on AU customer health, frequency & recency',
+          'Regional crisis-to-recovery marketing playbook adopted across international teams'
+        ],
+        impact: [
+          'Achieved 9.4M monthly organic social impressions (+941% YoY; 58M annual impressions across 11 markets)',
+          'Delivered +32% post-lockdown recovery revenue and +22% Black Friday traffic growth',
+          'Shaped international executive strategy at the London QBR via cohort health storytelling'
+        ]
+      },
+      {
+        id: 'shop4starlight',
+        company: 'Cashrewards',
+        categories: ['thought-leadership', 'partnerships-events'],
+        categoryLabel: 'Thought Leadership & Purpose • Partnerships',
+        title: 'Shop4Starlight Purpose-Led National Campaign',
+        metric: '$2M Raised • 64,000 Sick Children Supported • NSW State Award & National Commendation',
+        summary: 'Led national purpose-led campaign raising $2M for Starlight Children’s Foundation, supporting 64,000 sick children and winning the NSW State Award & National High Commendation.',
+        challenge: 'Embedding authentic social purpose into commercial retail moments in a way that mobilized consumers, tier-one retail partners, and internal teams simultaneously.',
+        approach: 'Integrated seamless transaction-linked giving into flagship national campaigns, uniting external partner storytelling, PR, and internal D&I/culture champions.',
+        deliverables: [
+          'National Shop4Starlight go-to-market narrative, partner co-marketing, and customer comms',
+          'Internal employee engagement, D&I initiatives, and company-wide fundraising activations',
+          'Industry award submissions and executive impact storytelling'
+        ],
+        impact: [
+          'Raised $2M for Starlight Children’s Foundation, directly supporting 64,000 sick children',
+          'Won NSW State Award and National High Commendation at the Fundraising Institute of Australia Awards',
+          'Recognized internally with the Year-End Award for exemplary stakeholder leadership'
+        ]
+      },
+      {
+        id: 'data-ops',
+        company: 'Cashrewards & Groupon',
+        categories: ['data-ops'],
+        categoryLabel: 'Data & Marketing Ops',
+        title: 'Scalable Operating Models & Automation Architecture',
+        metric: '-50% Operational Workload • 49.16% App Transaction Share • +16% YoY Active Users',
+        summary: 'Engineered custom SLA calculator, Offer ID automation, modular Braze/Liquid HTML templates (-50% team workload), Run Rate tracking models, and Sales Tracker Data Model; boosted app adoption to 49% of transactions.',
+        challenge: 'Reactive planning cycles, manual HTML email production, and fragmented cross-departmental handoffs were creating bottlenecks and operational strain across marketing, creative, data, and legal teams.',
+        approach: 'Designed end-to-end marketing operating frameworks—combining 6-month planning calendars, automated SLA workback calculators, real-time Run Rate forecasting models, and modular Braze/Liquid templates.',
+        deliverables: [
+          'Custom SLA Calculator automating campaign workback schedules across 6+ internal departments',
+          'Modular Braze/Liquid HTML email templates and automated Offer ID feed architecture',
+          'Custom Run Rate tracking models (Pizza Hut, Woolworths) and Sales Tracker Data Model',
+          'Segmented 4-tier app adoption & lifecycle journey driving record mobile engagement'
+        ],
+        impact: [
+          'Cut team operational workload by 50% and reduced planning lead times by 25%',
+          'Boosted app share to a record 49.16% of all transactions and drove +16% YoY active customer growth',
+          'Secured first-ever zero-amendment CMO sign-off on a 6-month strategic marketing calendar'
+        ]
+      },
+      {
+        id: 'paypal-ebay-myplates',
+        company: 'PayPal • eBay • MyPlates',
+        categories: ['thought-leadership', 'partnerships-events'],
+        categoryLabel: 'Multi-Channel & Lifecycle • B2B & C2C',
+        title: 'PayPal, eBay & MyPlates Scale Execution',
+        metric: 'Enterprise B2B Fintech • National C2C Marketplace • End-to-End Digital CX',
+        summary: 'B2B Marketing Manager at PayPal, C2C Campaign Specialist at eBay, and CX & Lifecycle Manager at MyPlates driving segmented multi-channel GTM programs.',
+        challenge: 'Delivering high-precision, segmented go-to-market and customer lifecycle programs across distinct enterprise B2B payment audiences, high-volume C2C marketplace cohorts, and consumer digital journeys.',
+        approach: 'Combined structured campaign calendars, audience segmentation, cross-functional stakeholder alignment, and continuous A/B performance optimization across email, digital, and partner touchpoints.',
+        deliverables: [
+          'PayPal (B2B): Enterprise & merchant GTM campaigns, stakeholder alignment, and multi-channel messaging',
+          'eBay (C2C): Segmented seller/buyer promotional calendars, creative/CRM briefing, and live optimization',
+          'MyPlates (CX & Lifecycle): End-to-end customer lifecycle journeys, retention triggers, and conversion reporting'
+        ],
+        impact: [
+          'Aligned commercial, product, creative, and legal teams to deliver on-schedule multi-channel launches',
+          'Improved audience targeting precision and lifecycle engagement across B2B and B2C cohorts',
+          'Delivered clear executive performance insights to inform ongoing commercial prioritization'
+        ]
+      }
+    ];
+
+    // State for uploaded slide screenshots (persisted in localStorage)
+    const STORAGE_KEY = 'kc_portfolio_slide_images_v1';
+    let uploadedImages = {};
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) uploadedImages = JSON.parse(saved);
+    } catch (e) {
+      uploadedImages = {};
+    }
+
+    let uploadModeActive = false;
+    let activeFilter = 'all';
+    let activeUploadTargetId = null;
+    let currentOpenModalId = null;
+
+    const portfolioGrid = document.getElementById('portfolio-grid');
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const fileInput = document.getElementById('slide-file-input');
+    const modal = document.getElementById('case-modal');
+
+    // Save uploaded images safely
+    function persistImages() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(uploadedImages));
+      } catch (e) {
+        showToast('Image loaded for this session (browser storage full for large files).');
+      }
+    }
+
+    // Toggle "Add Slide Images" mode
+    function toggleSlideUploadMode() {
+      uploadModeActive = !uploadModeActive;
+      const banner = document.getElementById('slide-upload-banner');
+      const btn = document.getElementById('toggle-upload-btn');
+      const label = document.getElementById('toggle-upload-label');
+
+      if (uploadModeActive) {
+        banner.classList.remove('hidden');
+        btn.classList.remove('bg-violetAccent-light', 'text-violetAccent-dark');
+        btn.classList.add('bg-violetAccent', 'text-white');
+        label.textContent = 'Uploading Slides...';
+      } else {
+        banner.classList.add('hidden');
+        btn.classList.add('bg-violetAccent-light', 'text-violetAccent-dark');
+        btn.classList.remove('bg-violetAccent', 'text-white');
+        label.textContent = 'Add Slide Images';
+      }
+      renderPortfolio(activeFilter);
+    }
+
+    // Trigger file picker for a specific card
+    function triggerSlideUpload(id, event) {
+      if (event) event.stopPropagation();
+      activeUploadTargetId = id;
+      fileInput.value = '';
+      fileInput.click();
+    }
+
+    function triggerSlideUploadForModal() {
+      if (currentOpenModalId) {
+        triggerSlideUpload(currentOpenModalId);
+      }
+    }
+
+    // Process uploaded image file (compress gently so multiple slides fit in localStorage & print cleanly)
+    function processImageFile(file, targetId) {
+      if (!file || !file.type.startsWith('image/')) {
+        showToast('Please select a PNG, JPG, or WebP screenshot.');
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const img = new Image();
+        img.onload = function () {
+          const canvas = document.createElement('canvas');
+          const maxWidth = 1100;
+          let w = img.width;
+          let h = img.height;
+          if (w > maxWidth) {
+            h = Math.round((h * maxWidth) / w);
+            w = maxWidth;
+          }
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.86);
+          uploadedImages[targetId] = dataUrl;
+          persistImages();
+          renderPortfolio(activeFilter);
+          if (currentOpenModalId === targetId) {
+            openCaseModal(targetId);
+          }
+          showToast('Slide image added to project card!');
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    fileInput.addEventListener('change', (e) => {
+      if (e.target.files && e.target.files[0] && activeUploadTargetId) {
+        processImageFile(e.target.files[0], activeUploadTargetId);
+      }
+    });
+
+    // Remove single uploaded image
+    function removeUploadedImage(id, event) {
+      if (event) event.stopPropagation();
+      delete uploadedImages[id];
+      persistImages();
+      renderPortfolio(activeFilter);
+      if (currentOpenModalId === id) {
+        openCaseModal(id);
+      }
+      showToast('Reverted card to custom vector graphic.');
+    }
+
+    // Reset all uploaded images
+    function resetAllUploadedImages() {
+      uploadedImages = {};
+      persistImages();
+      renderPortfolio(activeFilter);
+      showToast('All cards reset to editorial vector mockups.');
+    }
+
+    // Render Portfolio Grid
+    function renderPortfolio(filter = 'all') {
+      activeFilter = filter;
+      const filtered = filter === 'all'
+        ? portfolioItems
+        : portfolioItems.filter(item => item.categories.includes(filter));
+
+      portfolioGrid.innerHTML = filtered.map(item => {
+        const hasCustomImg = Boolean(uploadedImages[item.id]);
+        const visualMarkup = hasCustomImg
+          ? `<img src="${uploadedImages[item.id]}" alt="${item.title} slide preview" class="w-full h-44 sm:h-48 object-cover block" />`
+          : svgVisuals[item.id];
+
+        const uploadOverlay = uploadModeActive
+          ? `
+            <div
+              onclick="triggerSlideUpload('${item.id}', event)"
+              ondragover="event.preventDefault(); this.classList.add('drop-active');"
+              ondragleave="this.classList.remove('drop-active');"
+              ondrop="event.preventDefault(); this.classList.remove('drop-active'); if(event.dataTransfer.files[0]) processImageFile(event.dataTransfer.files[0], '${item.id}');"
+              class="absolute inset-0 bg-charcoal/75 backdrop-blur-[2px] flex flex-col items-center justify-center p-4 text-center border-2 border-dashed border-violetAccent-subtle transition-all cursor-pointer no-print"
+            >
+              <svg class="w-7 h-7 text-white mb-1.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+              <span class="text-xs font-bold text-white">${hasCustomImg ? 'Replace Slide Screenshot' : 'Drop Slide Screenshot or Click to Upload'}</span>
+              <span class="text-[11px] text-gray-300 mt-0.5">PNG or JPG from Google Slides</span>
+              ${hasCustomImg ? `<button type="button" onclick="removeUploadedImage('${item.id}', event)" class="mt-2 px-2.5 py-1 rounded bg-white/15 hover:bg-red-500 text-[10px] font-semibold text-white transition-colors">Remove Image</button>` : ''}
+            </div>
+          `
+          : '';
+
+        return `
+          <article
+            onclick="openCaseModal('${item.id}')"
+            tabindex="0"
+            role="button"
+            onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openCaseModal('${item.id}')}"
+            class="group bg-white rounded-2xl overflow-hidden border border-gray-200 shadow-sm hover:border-violetAccent hover:shadow-lg transition-all cursor-pointer flex flex-col justify-between print-break-avoid focus:outline-none focus:ring-2 focus:ring-violetAccent"
+          >
+            <div>
+              <!-- Visual Preview Slot (Custom SVG or Uploaded Slide Screenshot) -->
+              <div class="relative border-b border-gray-100 bg-alabaster overflow-hidden">
+                ${visualMarkup}
+                ${uploadOverlay}
+              </div>
+
+              <!-- Card Text Body -->
+              <div class="p-6 sm:p-7">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                  <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-violetAccent-light text-violetAccent-dark">
+                    ${item.company}
+                  </span>
+                  <span class="text-[11px] font-semibold text-gray-500">
+                    ${item.categoryLabel}
+                  </span>
+                </div>
+
+                <h3 class="font-editorial text-xl sm:text-2xl font-bold text-charcoal group-hover:text-violetAccent transition-colors mb-2.5 leading-snug">
+                  ${item.title}
+                </h3>
+
+                <div class="inline-block px-3 py-1.5 rounded-lg bg-alabaster border border-gray-200/80 text-xs font-semibold text-charcoal mb-3.5">
+                  ${item.metric}
+                </div>
+
+                <p class="text-sm text-gray-600 leading-relaxed">
+                  ${item.summary}
+                </p>
+              </div>
+            </div>
+
+            <div class="px-6 sm:px-7 py-4 bg-alabaster/60 border-t border-gray-100 flex items-center justify-between text-xs font-semibold text-charcoal group-hover:text-violetAccent transition-colors no-print">
+              <span>Open Full Case Study</span>
+              <span class="transform group-hover:translate-x-1 transition-transform">&rarr;</span>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // Filter Tab Click Handlers
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => {
+          b.classList.remove('bg-charcoal', 'text-white', 'active');
+          b.classList.add('bg-white', 'border', 'border-gray-200', 'text-gray-700');
+        });
+        btn.classList.remove('bg-white', 'border', 'border-gray-200', 'text-gray-700');
+        btn.classList.add('bg-charcoal', 'text-white', 'active');
+        renderPortfolio(btn.dataset.filter);
+      });
+    });
+
+    // Open Case Study Modal
+    function openCaseModal(id) {
+      const item = portfolioItems.find(cs => cs.id === id);
+      if (!item) return;
+      currentOpenModalId = id;
+
+      document.getElementById('modal-company').textContent = item.company;
+      document.getElementById('modal-category-label').textContent = item.categoryLabel;
+      document.getElementById('modal-title').textContent = item.title;
+      document.getElementById('modal-metric').textContent = item.metric;
+      document.getElementById('modal-challenge').textContent = item.challenge;
+      document.getElementById('modal-approach').textContent = item.approach;
+
+      const visualContainer = document.getElementById('modal-visual-container');
+      if (uploadedImages[id]) {
+        visualContainer.innerHTML = `<img src="${uploadedImages[id]}" alt="${item.title}" class="w-full max-h-72 object-contain bg-charcoal mx-auto block" />`;
+      } else {
+        visualContainer.innerHTML = svgVisuals[id];
+      }
+
+      document.getElementById('modal-deliverables').innerHTML = item.deliverables.map(d => `
+        <li class="flex items-start gap-2">
+          <span class="text-violetAccent font-bold mt-0.5">&gt;</span>
+          <span>${d}</span>
+        </li>
+      `).join('');
+
+      document.getElementById('modal-impact').innerHTML = item.impact.map(i => `
+        <li class="flex items-start gap-2">
+          <span class="text-violetAccent font-bold mt-0.5">✓</span>
+          <span>${i}</span>
+        </li>
+      `).join('');
+
+      modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    // Close Case Study Modal
+    function closeCaseModal() {
+      modal.classList.add('hidden');
+      document.body.style.overflow = '';
+      currentOpenModalId = null;
+    }
+
+    document.getElementById('close-modal-btn').addEventListener('click', closeCaseModal);
+    document.getElementById('close-modal-footer-btn').addEventListener('click', closeCaseModal);
+    document.getElementById('modal-backdrop').addEventListener('click', closeCaseModal);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+        closeCaseModal();
+      }
+    });
+
+    // Toast Helper
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = msg;
+      toast.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-4', 'opacity-0');
+      });
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('translate-y-4', 'opacity-0');
+        setTimeout(() => toast.classList.add('hidden'), 300);
+      }, 3200);
+    }
+
+    // Copy Executive Portfolio Brief
+    function copyPortfolioBrief() {
+      const brief = `KIARNIE COLLINS GRIMSTER — MARKETING STRATEGIST & THOUGHT LEADERSHIP LEAD (SYDNEY, NSW)
+Prepared for Nadia & Accenture ANZ • Eminence Marketing Associate Manager (Career Level 8)
+
+KEY HIGHLIGHTS:
+• 9+ Years Global Experience across Australia, APAC, and UK/Europe (PayPal, eBay, MyPlates, Cashrewards, Groupon, SiteMinder, Kingfisher PLC).
+• Thought Leadership & Content (SiteMinder): Built global customer story hub across 30,000+ hotels (9 regional case studies & video stories in <2 weeks), B2B research guides/eBooks for 60,000+ subscribers, and live/on-demand executive webinars; co-branded GTM with Google, Airbnb & Booking.com.
+• Executive & C-Suite Comms (Kingfisher PLC UK): Worked directly with the Group CEO and European leadership across 72,000+ staff to craft €800M transformation narratives and facilitate C-suite strategy days in London, Paris, and Barcelona.
+• Commercial Partnerships & Events: Won 2024 Global Performance Marketing Award (Best Partnership) with Booking.com (+182% revenue uplift, $33M TTV, +973% single-day surge); launched first ANZ x Amazon Prime Day ecosystem (24% of qualified bonus users); scaled live activations +250%.
+• International Brand & Social Scale (Groupon): Scaled social across 11 markets & 7+ languages to 9.4M monthly organic impressions (+941% YoY); led +32% post-lockdown revenue recovery; presented AU customer health insights at London International QBR.
+• Purpose & Operating Rigor: Led Shop4Starlight ($2M raised, 64,000 sick children supported, NSW State Award & National Commendation); engineered SLA calculators, Run Rate models & modular Braze templates cutting team workload by 50%.
+• Education & Credentials: BA (English & Cultural Studies), The University of Sydney | DMI Certified (Advanced AI for Digital Marketing 2026, PPC, SEO) | Braze Certified Practitioner (2025) | AIM Presenting with Impact (2025) | IAB Mentorship (2025).`;
+
+      const buffer = document.getElementById('clipboard-buffer');
+      buffer.value = brief;
+      buffer.classList.remove('sr-only');
+      buffer.select();
+      buffer.setSelectionRange(0, 99999);
+      try {
+        document.execCommand('copy');
+        showToast('Executive summary copied — ready to paste into your email to Nadia!');
+      } catch (err) {
+        showToast('Use Export / Print PDF to save a clean dossier.');
+      }
+      buffer.classList.add('sr-only');
+    }
+
+    // Initialize Portfolio Grid
+    renderPortfolio('all');
+  </script>
+</body>
+</html>
